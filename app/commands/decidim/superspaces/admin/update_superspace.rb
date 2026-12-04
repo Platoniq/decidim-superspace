@@ -44,7 +44,10 @@ module Decidim
             title: form.title,
             description: form.description,
             hero_image: form.hero_image,
-            locale: form.locale
+            locale: form.locale,
+            assemblies_title: form.assemblies_title,
+            participatory_processes_title: form.participatory_processes_title,
+            conferences_title: form.conferences_title
           )
           update_associations(assembly_ids, participatory_process_ids, conference_ids)
         end

@@ -46,6 +46,24 @@ module Decidim
           it { is_expected.to be_valid }
         end
 
+        context "when a section has a custom title" do
+          let(:attributes) do
+            {
+              "superspace" => {
+                "title" => title,
+                "locale" => locale,
+                "participatory_processes_title_en" => "Learning Spaces"
+              }
+            }
+          end
+
+          it { is_expected.to be_valid }
+
+          it "keeps the custom title" do
+            expect(subject.participatory_processes_title["en"]).to eq("Learning Spaces")
+          end
+        end
+
         context "when title is missing" do
           let(:title) do
             { "en" => "" }

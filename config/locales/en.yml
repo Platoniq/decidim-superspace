@@ -3,7 +3,10 @@ en:
   activemodel:
     attributes:
       superspace:
+        assemblies_title: Assemblies section title
+        conferences_title: Conferences section title
         hero_image: Hero image
+        participatory_processes_title: Participatory processes section title
   decidim:
     admin:
       menu:
@@ -43,6 +46,11 @@ en:
           edit:
             save: Update
             title: Edit Superspace
+          form:
+            section_titles: Section titles
+            section_titles_help: Optional. Rename the sections of this superspace's
+              page, for example "Learning Spaces" instead of "Participatory Processes".
+              Leave empty to keep the default title.
           index:
             title: Superspaces
           new:

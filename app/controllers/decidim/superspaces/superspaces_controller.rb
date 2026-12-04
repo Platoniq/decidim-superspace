@@ -5,6 +5,8 @@ module Decidim
     class SuperspacesController < ApplicationController
       include HasSpecificBreadcrumb
 
+      helper Decidim::Superspaces::ApplicationHelper
+
       helper_method :collection, :superspace
 
       def index

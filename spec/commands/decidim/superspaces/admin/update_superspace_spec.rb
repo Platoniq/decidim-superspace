@@ -29,7 +29,10 @@ module Decidim
             locale:,
             assembly_ids:,
             participatory_process_ids:,
-            conference_ids:
+            conference_ids:,
+            assemblies_title: {},
+            participatory_processes_title: { en: "Learning Spaces" },
+            conferences_title: {}
           )
         end
 
@@ -55,6 +58,11 @@ module Decidim
             expect(translated(superspace.title)).to eq title
           end
 
+          it "updates the section titles" do
+            subject.call
+            expect(superspace.reload.participatory_processes_title).to eq("en" => "Learning Spaces")
+          end
+
           it "updates the locale" do
             subject.call
             expect(superspace.locale).to eq locale
@@ -67,7 +75,8 @@ module Decidim
           it "traces the action", :versioning do
             expect(Decidim.traceability)
               .to receive(:update!)
-              .with(superspace, current_user, { title: { en: title }, description: { en: description }, locale:, hero_image: })
+              .with(superspace, current_user, { title: { en: title }, description: { en: description }, locale:, hero_image:,
+                                                assemblies_title: {}, participatory_processes_title: { en: "Learning Spaces" }, conferences_title: {} })
               .and_call_original
 
             expect { subject.call }.to change(Decidim::ActionLog, :count)

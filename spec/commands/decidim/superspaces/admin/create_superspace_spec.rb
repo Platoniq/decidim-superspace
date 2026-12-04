@@ -30,7 +30,10 @@ module Decidim
             assembly_ids:,
             participatory_process_ids:,
             conference_ids:,
-            show_statistics:
+            show_statistics:,
+            assemblies_title: {},
+            participatory_processes_title: { en: "Learning Spaces" },
+            conferences_title: {}
           )
         end
 
@@ -44,6 +47,12 @@ module Decidim
 
         context "when everything is ok" do
           let(:superspace) { Superspace.last }
+
+          it "saves the custom section titles" do
+            subject.call
+            expect(superspace.participatory_processes_title).to eq("en" => "Learning Spaces")
+            expect(superspace.section_title("assemblies")).to be_nil
+          end
 
           it "creates the superspace" do
             expect { subject.call }.to change(Superspace, :count).by(1)

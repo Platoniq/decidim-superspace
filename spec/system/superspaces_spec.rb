@@ -51,6 +51,23 @@ describe "User sees superspaces" do
     end
   end
 
+  context "when the superspace renames a section" do
+    before do
+      superspaces.first.update!(participatory_processes_title: { "en" => "Learning Spaces" })
+      visit decidim_superspaces.superspace_path(superspaces.first)
+    end
+
+    it "shows the custom title and keeps the default ones elsewhere" do
+      within all("#participatory_processes-grid").last do
+        expect(page).to have_content("Learning Spaces")
+        expect(page).to have_no_content("Participatory Processes")
+      end
+      within all("#assemblies-grid").last do
+        expect(page).to have_content("Assemblies")
+      end
+    end
+  end
+
   context "when visiting superspace with only active participatory space types" do
     let!(:superspace_with_only_assemblies) { create(:superspace, organization:, content_blocks_order: ["assemblies"]) }
     let!(:assembly) { create(:assembly, organization:) }

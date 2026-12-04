@@ -58,7 +58,10 @@ module Decidim
             title: form.title,
             description: form.description,
             locale: form.locale,
-            hero_image: form.hero_image
+            hero_image: form.hero_image,
+            assemblies_title: form.assemblies_title,
+            participatory_processes_title: form.participatory_processes_title,
+            conferences_title: form.conferences_title
           }
 
           @superspace = Decidim.traceability.create!(
