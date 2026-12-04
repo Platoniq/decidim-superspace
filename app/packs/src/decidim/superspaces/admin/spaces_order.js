@@ -1,3 +1,5 @@
+// Provided by decidim-admin in the app that installs this module
+// eslint-disable-next-line import/no-unresolved
 import createSortList from "src/decidim/admin/sort_list.component"
 
 // "Order spaces" page: each section is its own sortable list. Decidim's generic
@@ -6,12 +8,16 @@ import createSortList from "src/decidim/admin/sort_list.component"
 // acceptFrom: null (items only move within their own list) and save the new
 // order as soon as it changes.
 const saveOrder = (list) => {
-  const token = document.querySelector("meta[name=csrf-token]")
+  const tokenTag = document.querySelector("meta[name=csrf-token]")
+  let token = ""
+  if (tokenTag) {
+    token = tokenTag.content
+  }
   fetch(list.dataset.sortUrl, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      "X-CSRF-Token": token ? token.content : ""
+      "X-CSRF-Token": token
     },
     body: JSON.stringify({
       type: list.dataset.spaceType,
