@@ -23,6 +23,7 @@ en:
             destroy: Delete
             edit: Edit
             new: New Superspace
+            spaces_order: Order spaces
             title: Actions
           configure:
             active_content_blocks: Active Content Blocks
@@ -33,6 +34,7 @@ en:
             no_active_content_blocks: No active content blocks
             no_inactive_content_blocks: All content blocks are active
             participatory_process: Participatory process
+            spaces_order: Order the spaces in each section
             statistics: Statistics
             title: Configure Superspace
           create:
@@ -48,6 +50,13 @@ en:
           new:
             create: Create
             title: Create Superspace
+          spaces_order:
+            back: Back to configure
+            help: Drag the spaces to set the order they appear in on the superspace
+              page. Changes are saved straight away.
+            nothing_to_order: There is nothing to order yet. A section needs at least
+              two spaces.
+            title: Order spaces
           update:
             invalid: There was a problem saving the superspace
             success: Superspace successfully saved

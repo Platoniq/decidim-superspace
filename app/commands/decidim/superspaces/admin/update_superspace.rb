@@ -49,33 +49,28 @@ module Decidim
           update_associations(assembly_ids, participatory_process_ids, conference_ids)
         end
 
+        # Keeps the links that stay (so their order is kept), removes the ones
+        # that were unchecked and adds the new ones at the end.
         def update_associations(assembly_ids, process_ids, conference_ids)
-          @superspace.superspaces_participatory_spaces.destroy_all
+          wanted = spaces(Decidim::Assembly, assembly_ids) + spaces(Decidim::ParticipatoryProcess, process_ids) +
+                   spaces(Decidim::Conference, conference_ids)
 
-          if assembly_ids.present?
-            Decidim::Assembly.where(organization: form.current_organization, id: assembly_ids).each do |assembly|
-              @superspace.superspaces_participatory_spaces.create!(
-                participatory_space: assembly
-              )
-            end
+          @superspace.superspaces_participatory_spaces.each do |link|
+            link.destroy! unless wanted.any? { |space| link.participatory_space_type == space.class.name && link.participatory_space_id == space.id }
           end
 
-          if process_ids.present?
+          existing = @superspace.superspaces_participatory_spaces.reload.map { |link| [link.participatory_space_type, link.participatory_space_id] }
+          wanted.each do |space|
+            next if existing.include?([space.class.name, space.id])
 
-            Decidim::ParticipatoryProcess.where(organization: form.current_organization, id: process_ids).each do |process|
-              @superspace.superspaces_participatory_spaces.create!(
-                participatory_space: process
-              )
-            end
+            @superspace.superspaces_participatory_spaces.create!(participatory_space: space)
           end
+        end
 
-          return if conference_ids.blank?
+        def spaces(klass, ids)
+          return [] if ids.blank?
 
-          Decidim::Conference.where(organization: form.current_organization, id: conference_ids).each do |conference|
-            @superspace.superspaces_participatory_spaces.create!(
-              participatory_space: conference
-            )
-          end
+          klass.where(organization: form.current_organization, id: ids).to_a
         end
       end
     end

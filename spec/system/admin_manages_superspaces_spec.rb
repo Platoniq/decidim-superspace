@@ -325,6 +325,23 @@ describe "Admin manages superspaces" do
       end
     end
 
+    context "when ordering the spaces of a superspace" do
+      let(:ordered_superspace) { create(:superspace, organization:) }
+      let!(:ordered_assemblies) { create_list(:assembly, 2, organization:) }
+
+      before do
+        ordered_assemblies.each { |assembly| create(:superspaces_participatory_space, superspace: ordered_superspace, participatory_space: assembly) }
+        visit decidim_admin_superspaces.spaces_order_superspace_path(ordered_superspace)
+      end
+
+      it "lists the spaces of each section as a sortable list" do
+        within ".spaces-order-assemblies" do
+          expect(page).to have_css("li[draggable='true']", count: 2)
+          expect(page).to have_content(translated(ordered_assemblies.first.title))
+        end
+      end
+    end
+
     context "when updating content blocks order via drag and drop", js: true do
       before do
         superspace.update!(content_blocks_order: ["assemblies"])

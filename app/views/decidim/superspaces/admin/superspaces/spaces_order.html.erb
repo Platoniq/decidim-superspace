@@ -1,0 +1,49 @@
+<% add_decidim_page_title(t(".title")) %>
+<% append_javascript_pack_tag "decidim_superspaces_admin_spaces_order" %>
+<div class="card edit_spaces_order">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t(".title") %>: <%= translated_attribute(@superspace.title) %>
+    </h1>
+    <%= link_to t(".back"), configure_superspace_path(@superspace), class: "button button__sm button__secondary" %>
+  </div>
+
+  <p class="help-text"><%= t(".help") %></p>
+
+  <%# No js-list-* class: Decidim's generic admin sorting leaves these lists alone; spaces_order.js sets them up. %>
+  <div class="card-section-draggable-list">
+    <div class="full">
+      <div class="grid-x grid-margin-x card-grid">
+        <% types = { "assemblies" => "Decidim::Assembly", "participatory_processes" => "Decidim::ParticipatoryProcess", "conferences" => "Decidim::Conference" } %>
+        <% shown = 0 %>
+        <% types.each do |section, type| %>
+          <% links = @superspace.space_links(type).select(&:participatory_space) %>
+          <% next if links.size < 2 %>
+          <% shown += 1 %>
+          <div class="cell">
+            <div class="card">
+              <div class="card-section">
+                <h5 class="draggable-list-title"><%= t(section, scope: "decidim.superspaces.superspaces.show") %></h5>
+                <ul class="draggable-list js-spaces-order spaces-order-<%= section.dasherize %>"
+                    data-sort-url="<%= update_spaces_order_superspace_path(@superspace) %>"
+                    data-space-type="<%= type %>">
+                  <% links.each do |link| %>
+                    <li draggable="true" data-link-id="<%= link.id %>">
+                      <div class="draggable-content">
+                        <strong><%= translated_attribute(link.participatory_space.title) %></strong>
+                        <div><%= icon "menu-line", role: "img", "aria-hidden": true %></div>
+                      </div>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if shown.zero? %>
+          <div class="cell"><p class="text-muted"><%= t(".nothing_to_order") %></p></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
