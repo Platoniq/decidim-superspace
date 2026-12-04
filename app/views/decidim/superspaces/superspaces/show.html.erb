@@ -23,7 +23,7 @@
         <% if superspace.assemblies.any? %>
           <% active_spaces.concat(superspace.assemblies) %>
           <section id="<%= type %>-grid" class="layout-main__section layout-main__heading">
-            <h2 class="title-decorator"><%= t(type, scope: "decidim.superspaces.superspaces.show") %></h2>
+            <h2 class="title-decorator"><%= section_title(superspace, type) %></h2>
             <% superspace.assemblies.each do |space| %>
               <%= card_for space, highlight: true, size: :g %>
             <% end %>
@@ -33,7 +33,7 @@
         <% if superspace.participatory_processes.any? %>
           <% active_spaces.concat(superspace.participatory_processes) %>
           <section id="<%= type %>-grid" class="layout-main__section layout-main__heading">
-            <h2 class="title-decorator"><%= t(type, scope: "decidim.superspaces.superspaces.show") %></h2>
+            <h2 class="title-decorator"><%= section_title(superspace, type) %></h2>
             <% superspace.participatory_processes.each do |space| %>
               <%= card_for space, highlight: true, size: :g %>
             <% end %>
@@ -43,7 +43,7 @@
         <% if superspace.conferences.any? %>
           <% active_spaces.concat(superspace.conferences) %>
           <section id="<%= type %>-grid" class="layout-main__section layout-main__heading">
-            <h2 class="title-decorator"><%= t(type, scope: "decidim.superspaces.superspaces.show") %></h2>
+            <h2 class="title-decorator"><%= section_title(superspace, type) %></h2>
             <% superspace.conferences.each do |space| %>
               <%= card_for space, highlight: true, size: :g %>
             <% end %>

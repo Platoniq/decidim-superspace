@@ -138,6 +138,25 @@ describe "Admin manages superspaces" do
         expect(page).to have_content("updated the My edited superspace superspace")
       end
 
+      it "can rename a section of the superspace page" do
+        within "tr", text: translated(superspace.title) do
+          click_on "Edit"
+        end
+
+        fill_in_i18n(
+          :superspace_participatory_processes_title,
+          "#superspace-participatory_processes_title-tabs",
+          en: "Learning Spaces"
+        )
+
+        within ".edit_superspace" do
+          find("*[type=submit]").click
+        end
+
+        expect(page).to have_admin_callout(I18n.t("decidim.superspaces.admin.superspaces.update.success"))
+        expect(superspace.reload.participatory_processes_title["en"]).to eq("Learning Spaces")
+      end
+
       it "cannot save an edited invalid superspace" do
         within "tr", text: translated(superspace.title) do
           click_on "Edit"

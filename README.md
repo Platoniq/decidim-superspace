@@ -14,6 +14,11 @@ A participatory space to jointly manage assemblies and processes.
 Superspaces will be available as a Component for a Participatory
 Space.
 
+Each superspace can rename the sections of its public page (Assemblies,
+Participatory Processes, Conferences) in its admin form, under "Section
+titles", for example "Learning Spaces" instead of "Participatory Processes".
+The titles are translatable; an empty title keeps the default one.
+
 ## Installation
 
 Add this line to your application's Gemfile:

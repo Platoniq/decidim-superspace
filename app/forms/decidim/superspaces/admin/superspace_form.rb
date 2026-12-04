@@ -9,6 +9,9 @@ module Decidim
 
         translatable_attribute :title, String
         translatable_attribute :description, String
+        translatable_attribute :assemblies_title, String
+        translatable_attribute :participatory_processes_title, String
+        translatable_attribute :conferences_title, String
         attribute :locale
         attribute :hero_image
         attribute :assembly_ids
