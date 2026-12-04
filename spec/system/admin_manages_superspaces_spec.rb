@@ -335,7 +335,7 @@ describe "Admin manages superspaces" do
       end
 
       it "lists the spaces of each section as a sortable list" do
-        within ".js-list-spaces-assemblies" do
+        within ".spaces-order-assemblies" do
           expect(page).to have_css("li[draggable='true']", count: 2)
           expect(page).to have_content(translated(ordered_assemblies.first.title))
         end

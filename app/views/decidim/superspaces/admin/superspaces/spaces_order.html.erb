@@ -1,4 +1,5 @@
 <% add_decidim_page_title(t(".title")) %>
+<% append_javascript_pack_tag "decidim_superspaces_admin_spaces_order" %>
 <div class="card edit_spaces_order">
   <div class="item_show__header">
     <h1 class="item_show__header-title">
@@ -9,7 +10,7 @@
 
   <p class="help-text"><%= t(".help") %></p>
 
-  <%# These lists have no js-connect class: their items can only be moved inside their own list. %>
+  <%# No js-list-* class: Decidim's generic admin sorting leaves these lists alone; spaces_order.js sets them up. %>
   <div class="card-section-draggable-list">
     <div class="full">
       <div class="grid-x grid-margin-x card-grid">
@@ -23,7 +24,7 @@
             <div class="card">
               <div class="card-section">
                 <h5 class="draggable-list-title"><%= t(section, scope: "decidim.superspaces.superspaces.show") %></h5>
-                <ul class="draggable-list js-list-spaces-<%= section.dasherize %>"
+                <ul class="draggable-list js-spaces-order spaces-order-<%= section.dasherize %>"
                     data-sort-url="<%= update_spaces_order_superspace_path(@superspace) %>"
                     data-space-type="<%= type %>">
                   <% links.each do |link| %>
@@ -47,19 +48,3 @@
   </div>
 </div>
 
-<script>
-  document.addEventListener("dragend", function (event) {
-    const list = event.target.closest && event.target.closest("ul[data-space-type]");
-    if (!list) return;
-
-    $.ajax({
-      method: "PUT",
-      url: list.dataset.sortUrl,
-      contentType: "application/json",
-      data: JSON.stringify({
-        type: list.dataset.spaceType,
-        ids_order: Array.from(list.querySelectorAll("li[data-link-id]")).map((item) => item.dataset.linkId)
-      })
-    });
-  });
-</script>
