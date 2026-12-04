@@ -1,0 +1,65 @@
+<% add_decidim_page_title(t(".title")) %>
+<div class="card edit_spaces_order">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t(".title") %>: <%= translated_attribute(@superspace.title) %>
+    </h1>
+    <%= link_to t(".back"), configure_superspace_path(@superspace), class: "button button__sm button__secondary" %>
+  </div>
+
+  <p class="help-text"><%= t(".help") %></p>
+
+  <%# These lists have no js-connect class: their items can only be moved inside their own list. %>
+  <div class="card-section-draggable-list">
+    <div class="full">
+      <div class="grid-x grid-margin-x card-grid">
+        <% types = { "assemblies" => "Decidim::Assembly", "participatory_processes" => "Decidim::ParticipatoryProcess", "conferences" => "Decidim::Conference" } %>
+        <% shown = 0 %>
+        <% types.each do |section, type| %>
+          <% links = @superspace.space_links(type).select(&:participatory_space) %>
+          <% next if links.size < 2 %>
+          <% shown += 1 %>
+          <div class="cell">
+            <div class="card">
+              <div class="card-section">
+                <h5 class="draggable-list-title"><%= t(section, scope: "decidim.superspaces.superspaces.show") %></h5>
+                <ul class="draggable-list js-list-spaces-<%= section.dasherize %>"
+                    data-sort-url="<%= update_spaces_order_superspace_path(@superspace) %>"
+                    data-space-type="<%= type %>">
+                  <% links.each do |link| %>
+                    <li draggable="true" data-link-id="<%= link.id %>">
+                      <div class="draggable-content">
+                        <strong><%= translated_attribute(link.participatory_space.title) %></strong>
+                        <div><%= icon "menu-line", role: "img", "aria-hidden": true %></div>
+                      </div>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if shown.zero? %>
+          <div class="cell"><p class="text-muted"><%= t(".nothing_to_order") %></p></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("dragend", function (event) {
+    const list = event.target.closest && event.target.closest("ul[data-space-type]");
+    if (!list) return;
+
+    $.ajax({
+      method: "PUT",
+      url: list.dataset.sortUrl,
+      contentType: "application/json",
+      data: JSON.stringify({
+        type: list.dataset.spaceType,
+        ids_order: Array.from(list.querySelectorAll("li[data-link-id]")).map((item) => item.dataset.linkId)
+      })
+    });
+  });
+</script>

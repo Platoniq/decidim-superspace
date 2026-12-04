@@ -37,6 +37,33 @@ module Decidim
           end
         end
 
+        describe "#spaces_order" do
+          it "renders the spaces order page" do
+            get :spaces_order, params: { id: superspaces.first.id }
+
+            expect(response).to render_template(:spaces_order)
+          end
+        end
+
+        describe "#update_spaces_order" do
+          let(:superspace) { superspaces.first }
+          let!(:links) { assemblies.first(3).map { |assembly| create(:superspaces_participatory_space, superspace:, participatory_space: assembly) } }
+
+          it "saves the new order" do
+            put :update_spaces_order, params: { id: superspace.id, type: "Decidim::Assembly", ids_order: links.reverse.map(&:id) }
+
+            expect(response).to have_http_status(:ok)
+            expect(superspace.reload.assemblies).to eq(assemblies.first(3).reverse)
+          end
+
+          it "refuses an order that does not list exactly the superspace's spaces of that type" do
+            put :update_spaces_order, params: { id: superspace.id, type: "Decidim::Assembly", ids_order: links.first(2).map(&:id) }
+
+            expect(response).to have_http_status(:unprocessable_content)
+            expect(links.map { |link| link.reload.position }).to all(be_nil)
+          end
+        end
+
         describe "#edit" do
           let(:params) do
             {

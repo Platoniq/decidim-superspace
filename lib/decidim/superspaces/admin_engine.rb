@@ -14,6 +14,8 @@ module Decidim
           member do
             get :configure
             put :update_content_blocks_order
+            get :spaces_order
+            put :update_spaces_order
           end
         end
         root to: "superspaces#index"

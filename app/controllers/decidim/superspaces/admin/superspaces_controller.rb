@@ -87,6 +87,26 @@ module Decidim
           end
         end
 
+        def spaces_order
+          enforce_permission_to :update, :superspace
+          @superspace = superspace
+        end
+
+        # Saves the order of the spaces of one type (ids_order: the link ids, in order).
+        def update_spaces_order
+          enforce_permission_to :update, :superspace
+
+          @superspace = superspace
+          links = @superspace.space_links(params[:type].to_s).index_by(&:id)
+          ids = Array(params[:ids_order]).map(&:to_i)
+          return head :unprocessable_content if links.empty? || ids.sort != links.keys.sort
+
+          Decidim::Superspaces::SuperspacesParticipatorySpace.transaction do
+            ids.each_with_index { |id, index| links[id].update_column(:position, index + 1) } # rubocop:disable Rails/SkipsModelValidations
+          end
+          head :ok
+        end
+
         private
 
         def build_content_block_types

@@ -49,6 +49,14 @@ module Decidim
         content_blocks_order&.include?("statistics")
       end
 
+      # The links to the spaces of one type, in the order set by the admins.
+      # Spaces never ordered keep the order they were added in, after the ordered ones.
+      def space_links(type)
+        superspaces_participatory_spaces
+          .where(participatory_space_type: type)
+          .order(Arel.sql("position IS NULL, position, id"))
+      end
+
       def self.log_presenter_class_for(_log)
         Decidim::Superspaces::AdminLog::SuperspacePresenter
       end
@@ -56,7 +64,7 @@ module Decidim
       private
 
       def find_spaces_by_type(type)
-        superspaces_participatory_spaces.where(participatory_space_type: type).map(&:participatory_space)
+        space_links(type).map(&:participatory_space)
       end
     end
   end
